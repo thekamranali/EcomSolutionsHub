@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kamran Ali — E‑commerce Virtual Assistant</title>
+    <meta name="description"
+        content="Amazon, eBay, Walmart & Shopify VA — product research, listings, store management, customer service." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card: #10182b;
+            --muted: #8892a6;
+            --text: #e6e9f2;
+            --accent: #34d399;
+            --accent-2: #60a5fa;
+            --ring: rgba(52, 211, 153, .35)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #08111f;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+            transition: .2s transform
+        }
+
+        .btn:hover {
+            transform: translateY(-2px)
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            backdrop-filter: saturate(180%) blur(10px);
+            background: rgba(11, 18, 32, .65);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            z-index: 20
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        nav .brand {
+            font-weight: 800;
+            letter-spacing: .3px
+        }
+
+        nav .menu {
+            display: flex;
+            gap: 18px
+        }
+
+        nav .menu a {
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: var(--muted)
+        }
+
+        nav .menu a:hover {
+            background: rgba(255, 255, 255, .05);
+            color: var(--text)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 28px;
+            align-items: center;
+            padding: 56px 0
+        }
+
+        .badge {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(96, 165, 250, .15);
+            border: 1px solid rgba(96, 165, 250, .35);
+            color: #cfe3ff;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        h1 {
+            font-size: 44px;
+            line-height: 1.1;
+            margin: 14px 0 12px
+        }
+
+        p.lead {
+            color: var(--muted);
+            font-size: 17px
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 24px;
+            padding: 22px
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 18px;
+            padding: 20px
+        }
+
+        .card h3 {
+            margin: 0 0 8px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        section {
+            padding: 56px 0
+        }
+
+        .section-title {
+            font-size: 26px;
+            margin: 0 0 8px
+        }
+
+        .section-sub {
+            color: var(--muted);
+            margin: 0 0 22px
+        }
+
+        .pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .08);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin: 4px 6px 0 0
+        }
+
+        .price {
+            font-size: 34px;
+            font-weight: 800
+        }
+
+        .price small {
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px
+        }
+
+        .table tr {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .table td,
+        .table th {
+            padding: 16px 18px
+        }
+
+        .table th {
+            color: #cfd6ea;
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .6px
+        }
+
+        .table tr {
+            border-radius: 14px
+        }
+
+        .table tr td:first-child,
+        .table tr th:first-child {
+            border-top-left-radius: 14px;
+            border-bottom-left-radius: 14px
+        }
+
+        .table tr td:last-child,
+        .table tr th:last-child {
+            border-top-right-radius: 14px;
+            border-bottom-right-radius: 14px
+        }
+
+        .cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .18);
+            color: var(--text)
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 18px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            background: #0b1220;
+            color: var(--text);
+            outline: none
+        }
+
+        input:focus,
+        textarea:focus {
+            box-shadow: 0 0 0 4px var(--ring);
+            border-color: var(--accent)
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            padding: 26px 0;
+            color: var(--muted)
+        }
+
+        .taglist {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        @media (max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .grid.cols-3 {
+                grid-template-columns: 1fr
+            }
+
+            .grid.cols-2 {
+                grid-template-columns: 1fr
+            }
+
+            .contact {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="brand">Kamran Ali — VA</div>
+                <div class="menu">
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div>
+                <span class="badge">E‑commerce Virtual Assistant</span>
+                <h1>Helping Amazon, eBay, Walmart ,Shopify & Tiktokshop Sellers Scale</h1>
+                <p class="lead">I manage product research, SEO listings, store ops, WFS/fulfillment & customer service
+                    so you can focus on growth. Available worldwide.</p>
+                <div class="cta" style="margin-top:16px">
+                    <a class="btn" href="#contact">Hire Me</a>
+                    <a class="btn ghost" href="#pricing">View Packages</a>
+                </div>
+                <div class="taglist" style="margin-top:14px">
+                    <span class="pill">Product Research</span>
+                    <span class="pill">Listing Optimization</span>
+                    <span class="pill">Account Management</span>
+                    <span class="pill">Walmart WFS</span>
+                    <span class="pill">Customer Support</span>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="grid cols-2">
+                    <div class="card">
+                        <h3>2+ Year</h3>
+                        <div class="muted">Hands‑on E‑commerce Ops</div>
+                    </div>
+                    <div class="card">
+                        <h3>Global</h3>
+                        <div class="muted">Worked with intl. sellers</div>
+                    </div>
+                    <div class="card">
+                        <h3>Daily Support</h3>
+                        <div class="muted">Responsive, reliable</div>
+                    </div>
+                    <div class="card">
+                        <h3>Long‑Term</h3>
+                        <div class="muted">Partnership focused</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-sub">I’m Kamran Ali, an E‑commerce Virtual Assistant. I handle end‑to‑end store operations
+                across Amazon, eBay, Walmart, Shopify & Tiktokshop — from product hunting to customer service — with a
+                focus on
+                accuracy, speed and ROI.</p>
+            <div class="grid cols-3">
+                <div class="card">
+                    <h3>Core Skills</h3>
+                    <p class="muted">Amazon, eBay, Walmart, Shopify & Tiktokshop management, product research, supplier
+                        sourcing,
+                        SEO listings, order handling, returns & support.</p>
+                </div>
+                <div class="card">
+                    <h3>Tools</h3>
+                    <p class="muted">Helium10, Keepa, AutoDS, Google Sheets, Canva, ChatGPT, WFS, Meta Commerce Manager.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Approach</h3>
+                    <p class="muted">Clear communication, daily reporting, KPI tracking, and long‑term growth mindset.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services">
+            <h2 class="section-title">Services</h2>
+            <p class="section-sub">Pick what you need or go all‑in with full management.</p>
+            <div class="grid cols-3">
+                <div class="card">
+                    <h3>Product Research & Hunting</h3>
+                    <p class="muted">Profitable, low‑competition products tailored to your marketplace & budget.</p>
+                </div>
+                <div class="card">
+                    <h3>Listing Creation & SEO</h3>
+                    <p class="muted">Keyword‑rich titles, optimized descriptions, attributes, and image guidance.</p>
+                </div>
+                <div class="card">
+                    <h3>Store Management</h3>
+                    <p class="muted">Daily orders, tracking, returns, metrics, and customer service.</p>
+                </div>
+                <div class="card">
+                    <h3>Account Setup & Customization</h3>
+                    <p class="muted">Professional storefront setup, policies, navigation & branding.</p>
+                </div>
+                <div class="card">
+                    <h3>Walmart WFS & Integrations</h3>
+                    <p class="muted">Fulfillment configuration, inventory sync, and smooth operations.</p>
+                </div>
+                <div class="card">
+                    <h3>Reporting & Strategy</h3>
+                    <p class="muted">Weekly KPI reports, growth roadmap, and competitor insights.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing">
+            <h2 class="section-title">Pricing Packages</h2>
+            <p class="section-sub">Simple monthly retainers. No revenue dependency.</p>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Package</th>
+                        <th>Work Included</th>
+                        <th>Monthly Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Starter</strong></td>
+                        <td>30–50 listings, basic product research, daily customer replies</td>
+                        <td class="price">$150 <small>/month</small></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pro</strong></td>
+                        <td>90+ listings, SEO optimization, supplier sourcing, order management</td>
+                        <td class="price">$250 <small>/month</small></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Premium</strong></td>
+                        <td>Unlimited listings, PPC support, WFS, 24/7 management & reporting</td>
+                        <td class="price">$350 <small>/month</small></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="cta" style="margin-top:16px">
+                <a class="btn" href="#contact">Get a Free Consultation</a>
+                <a class="btn ghost" href="#about">See Experience</a>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-sub">Tell me about your store and goals. I’ll reply within 24 hours.</p>
+            <div class="contact">
+                <form
+                    onsubmit="event.preventDefault();window.location='mailto:youremail@example.com?subject=Project%20Inquiry%20—%20Kamran%20VA&body='+encodeURIComponent(document.getElementById('msg').value)">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <textarea id="msg" rows="6"
+                        placeholder="Briefly describe your store (Amazon/eBay/Walmart/Shopify), current challenges, and what you want me to handle."
+                        required></textarea>
+                    <div class="cta" style="margin-top:12px">
+                        <button class="btn" type="submit">Send Email</button>
+                        <a class="btn ghost" href="https://wa.me/+923470712752" target="_blank"
+                            rel="noopener">WhatsApp</a>
+                    </div>
+                    <p class="muted" style="margin-top:10px">Replace email/WhatsApp with your details.</p>
+                </form>
+                <div class="card">
+                    <h3>Quick Info</h3>
+                    <p class="muted"><strong>Email:</strong> kamranalibusiness1214@gmail.com
+                        <br>
+                        <strong>WhatsApp:</strong> +92 3470712752<br>
+                        <strong>Location:</strong> Pakistan — Working Worldwide
+                    </p>
+                    <h3 style="margin-top:16px">What you’ll get</h3>
+                    <ul class="muted">
+                        <li>Daily updates & weekly KPI report</li>
+                        <li>Clean SOPs and transparent workflow</li>
+                        <li>Long‑term partnership mindset</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">© <span id="y"></span> Kamran Ali — E‑commerce Virtual Assistant. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
